@@ -17,7 +17,7 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 .add{transition:transform .15s}.add:active{transform:scale(.97)}
 </style>
 
-<link rel="stylesheet" href="xb.css?v=20261208b"><script src="xb-motion.js?v=20261208b"></script><script src="xb-store.js?v=20261208b"></script>
+<link rel="stylesheet" href="xb.css?v=20261208d"><script src="xb-motion.js?v=20261208d"></script><script src="xb-store.js?v=20261208d"></script>
 <script src="sound.js"></script>
 <script src="dc.js"></script>
 </head><body>
@@ -31,12 +31,7 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 </sc-for>
 </sc-if>
 <sc-if value="{{ isWick }}" hint-placeholder-val="{{ true }}">
-<svg viewBox="0 0 200 200" width="210" height="210" aria-hidden="true" style="position: absolute; left: 50%; top: 64px; margin-left: -105px">
-<rect x="40" y="58" width="120" height="96" rx="14" fill="#fff" stroke="#CFC6B6" stroke-width="2"/>
-<rect x="40" y="58" width="120" height="26" rx="12" fill="#E3EBDC"/>
-<g fill="#F4F1EB" stroke="#BDB5A8" stroke-width="2"><rect x="58" y="96" width="14" height="44" rx="7"/><rect x="80" y="96" width="14" height="44" rx="7"/><rect x="102" y="96" width="14" height="44" rx="7"/><rect x="124" y="96" width="14" height="44" rx="7"/></g>
-<text x="100" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#3B4D33">岫本・棉芯 30</text>
-</svg>
+<img src="img/wick.webp?2" alt="棉芯" style="position: absolute; left: 50%; top: 84px; width: 244px; margin-left: -122px; filter: drop-shadow(0 22px 20px rgba(60,50,30,.28))">
 </sc-if>
 <a href="Shop.html" aria-label="返回商店" class="gb" style="position: absolute; left: 20px; top: 54px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #1F1D1A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
 <a href="Cart.html" aria-label="{{ cartAria }}" class="gb" style="position: absolute; right: 20px; top: 54px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #1F1D1A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span style="position: absolute; right: -2px; top: -2px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #B4553F; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center"><b class="xb-roll">{{ n }}</b></span></a>
@@ -94,7 +89,7 @@ class Component extends DCLogic {
       lead: dev ? '大人和小孩都能用的草本霧化機。機身可伸縮 250／300／350 mm，孩子坐著、大人站著都剛好。' : '每次用完換一支新的棉芯。',
       specs: dev ? [{ k: '高度', v: '250 mm（可拉高到 350 mm）' }, { k: '每次', v: '10 分鐘，最長 15 分鐘' }, { k: '充電', v: 'USB-C，內建電池' }, { k: '連線', v: '手機連機器的 Wi-Fi' }, ]
                  : [{ k: '數量', v: '30 支，約一個月' }, { k: '適用', v: '岫本主機的藥杯' }, { k: '怎麼換', v: '取出藥杯 → 拔舊棉芯 → 插入新的' }],
-      note: dev ? '外觀為設計階段渲染圖。' : '可以用 250 雲點免費兌換一包。',
+      note: dev ? '外觀為設計階段渲染圖。' : '圖片為包裝示意。可以用 250 雲點免費兌換一包。',
       q: s.q, inc: () => this.setState({ q: Math.min(9, s.q + 1) }), dec: () => this.setState({ q: Math.max(1, s.q - 1) }),
       total: fmt(item.price * s.q),
       addCart: () => { if (S) S.add(id, s.q); }

@@ -17,7 +17,7 @@
   });
   CAT.box = { name: '四瓶綜合盒', sub: '單次購買', price: 880, img: 'img/box.webp', page: 'Box.html' };
   CAT.boxSub = { name: '四瓶綜合盒', sub: '定期配送・每 4 週', price: 792, img: 'img/box.webp', page: 'Box.html' };
-  CAT.wick = { name: '棉芯替換包', sub: '30 支', price: 180, img: '', icon: 'wick', page: 'Product.html?p=wick' };
+  CAT.wick = { name: '棉芯替換包', sub: '30 支', price: 180, img: 'img/wick.webp?2', page: 'Product.html?p=wick' };
   CAT.devG = { name: '岫本主機', sub: '綠色款', price: 4980, img: 'img/device.webp', page: 'Product.html?p=device&c=0' };
   CAT.devK = { name: '岫本主機', sub: '黑色款', price: 4980, img: 'img/device_k.webp', page: 'Product.html?p=device&c=1' };
 

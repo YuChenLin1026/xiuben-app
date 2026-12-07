@@ -22,7 +22,7 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 .cd{transition:transform .2s}.cd:active{transform:scale(.98)}
 </style>
 
-<link rel="stylesheet" href="xb.css?v=20261208b"><script src="xb-motion.js?v=20261208b"></script><script src="xb-store.js?v=20261208b"></script>
+<link rel="stylesheet" href="xb.css?v=20261208d"><script src="xb-motion.js?v=20261208d"></script><script src="xb-store.js?v=20261208d"></script>
 <script src="sound.js"></script>
 <script src="dc.js"></script>
 </head><body>
@@ -92,7 +92,7 @@ class Component extends DCLogic {
     const ALL = [
       ...S.BOTTLES.map((b, i) => ({ id: 'b' + i, cat: 1, name: b.name, sub: b.no + '・' + b.eff, price: 240, img: b.img, page: 'Single.html?i=' + i, tint: 'linear-gradient(170deg,' + T[i] + ',#fff 140%)', h: 128 })),
       { id: 'box', cat: 2, name: '四瓶綜合盒', sub: '四款各一瓶', price: 880, img: 'img/box.webp', page: 'Box.html', tint: 'linear-gradient(170deg,#EEF3E8,#fff 140%)', h: 0, w: 150 },
-      { id: 'wick', cat: 3, name: '棉芯替換包', sub: '30 支・一個月', price: 180, img: '', page: 'Product.html?p=wick', tint: 'linear-gradient(170deg,#EFE8DA,#fff 140%)' },
+      { id: 'wick', cat: 3, name: '棉芯替換包', sub: '30 支・一個月', price: 180, img: 'img/wick.webp?2', h: 138, page: 'Product.html?p=wick', tint: 'linear-gradient(170deg,#EFE8DA,#fff 140%)' },
       { id: 'devG', cat: 4, name: '岫本主機', sub: '綠色款・黑色款', price: 4980, img: 'img/device.webp', page: 'Product.html?p=device', tint: 'linear-gradient(170deg,#E3EAE0,#fff 140%)', h: 150 }];
     const L = ALL.filter(x => s.cat === 0 || x.cat === s.cat);
     return {
