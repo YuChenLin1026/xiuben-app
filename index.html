@@ -101,7 +101,7 @@ class Component extends DCLogic {
       isIdle: s === 'idle', isSearching: s === 'searching',
       isFound: s === 'found' || s === 'paired', isPaired: s === 'paired', notPaired: s === 'found',
       search: () => { this.setState({ step: 'searching' }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ step: 'found' }), 1800); },
-      pair: () => this.setState({ step: 'paired' })
+      pair: () => { try { localStorage.setItem('xiuben.model', M[k][0]); } catch (e) {} this.setState({ step: 'paired' }); }   // 記住配對的是哪一款，首頁才會顯示對的機器
     };
   }
 }
