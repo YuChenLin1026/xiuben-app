@@ -17,7 +17,7 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 .add{transition:transform .15s}.add:active{transform:scale(.97)}
 </style>
 
-<link rel="stylesheet" href="xb.css?v=20261207e"><script src="xb-motion.js?v=20261207e"></script><script src="xb-store.js?v=20261207e"></script>
+<link rel="stylesheet" href="xb.css?v=20261208b"><script src="xb-motion.js?v=20261208b"></script><script src="xb-store.js?v=20261208b"></script>
 <script src="sound.js"></script>
 <script src="dc.js"></script>
 </head><body>
@@ -91,9 +91,9 @@ class Component extends DCLogic {
         style: 'width:34px;height:34px;border-radius:50%;border:3px solid #F4F1EB;cursor:pointer;background:' + c[2] + ';box-shadow:0 0 0 2px ' + (s.c === i ? '#4F6644' : '#CFC6B6') })),
       colorName: C[s.c][0],
       title: dev ? '岫本主機' : '棉芯替換包', unit: fmt(item.price),
-      lead: dev ? '大人和小孩都能用的草本霧化機。機身可伸縮 250／300／350 mm，孩子坐著、大人站著都剛好。' : '每次使用換一支新的棉芯，藥液吸得均勻，也比較好清洗。',
-      specs: dev ? [{ k: '高度', v: '250 mm（可拉高到 350 mm）' }, { k: '每次', v: '10 分鐘，最長 15 分鐘' }, { k: '充電', v: 'USB-C，內建電池' }, { k: '連線', v: '手機連機器的 Wi-Fi' }, { k: '盒內', v: '主機、導流罩、藥杯、棉芯 5 支' }]
-                 : [{ k: '數量', v: '30 支，約一個月' }, { k: '材質', v: '天然棉，不含螢光劑' }, { k: '適用', v: '岫本主機的藥杯' }, { k: '怎麼換', v: '取出藥杯 → 拔舊棉芯 → 插入新的' }],
+      lead: dev ? '大人和小孩都能用的草本霧化機。機身可伸縮 250／300／350 mm，孩子坐著、大人站著都剛好。' : '每次用完換一支新的棉芯。',
+      specs: dev ? [{ k: '高度', v: '250 mm（可拉高到 350 mm）' }, { k: '每次', v: '10 分鐘，最長 15 分鐘' }, { k: '充電', v: 'USB-C，內建電池' }, { k: '連線', v: '手機連機器的 Wi-Fi' }, ]
+                 : [{ k: '數量', v: '30 支，約一個月' }, { k: '適用', v: '岫本主機的藥杯' }, { k: '怎麼換', v: '取出藥杯 → 拔舊棉芯 → 插入新的' }],
       note: dev ? '外觀為設計階段渲染圖。' : '可以用 250 雲點免費兌換一包。',
       q: s.q, inc: () => this.setState({ q: Math.min(9, s.q + 1) }), dec: () => this.setState({ q: Math.max(1, s.q - 1) }),
       total: fmt(item.price * s.q),

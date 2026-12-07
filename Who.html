@@ -18,7 +18,7 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 .cta{transition:transform .15s,opacity .25s}.cta:active{transform:scale(.97)}
 </style>
 
-<link rel="stylesheet" href="xb.css?v=20261207e"><script src="xb-motion.js?v=20261207e"></script><script src="xb-store.js?v=20261207e"></script>
+<link rel="stylesheet" href="xb.css?v=20261208b"><script src="xb-motion.js?v=20261208b"></script><script src="xb-store.js?v=20261208b"></script>
 <script src="sound.js"></script>
 <script src="dc.js"></script>
 </head><body>
@@ -51,11 +51,11 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 <script>
 
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { who: 0 }; }
+  constructor(p){ super(p); this.state = { v: 0 }; }
   renderVals() {
-    const P = [['孩', '孩子', '7 歲・機身收合 250 mm', '#E3EBDC', '#3B4D33'], ['我', '我', '大人・機身拉高 50 mm', '#F1E6D6', '#6B4E25']];
-    return { people: P.map((p, i) => { const on = this.state.who === i; return {
-      ini: p[0], name: p[1], sub: p[2], isOn: on, on: on ? 'true' : 'false', pick: () => this.setState({ who: i }),
+    const ids = XBS.kidBound() ? ['me', 'kid'] : ['me'], now = XBS.profile(), P = ids.map(id => { const o = XBS.person(id); return [o.ini, o.name, o.meta, o.bg, o.fg, id]; });
+    return { people: P.map((p, i) => { const on = p[5] === now; return {
+      ini: p[0], name: p[1], sub: p[2], isOn: on, on: on ? 'true' : 'false', pick: () => { XBS.setProfile(p[5]); this.setState({ v: this.state.v + 1 }); },
       av: 'display:grid;place-items:center;width:60px;height:60px;border-radius:50%;font-size:22px;font-weight:700;background:' + p[3] + ';color:' + p[4],
       style: 'display:flex;align-items:center;gap:16px;width:100%;padding:18px;border-radius:22px;font:inherit;color:#1F1D1A;cursor:pointer;border:2px solid ' + (on ? '#4F6644' : 'transparent') + ';background:' + (on ? '#fff' : '#FBF9F5') + ';box-shadow:' + (on ? '0 12px 28px rgba(79,102,68,.18)' : 'none') + ';transform:' + (on ? 'translateY(-2px)' : 'none')
     }; }) };

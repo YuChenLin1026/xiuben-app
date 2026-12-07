@@ -14,7 +14,7 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 @keyframes draw{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
 @keyframes fall{0%{transform:translateY(-40px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(260px) rotate(220deg);opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes fill{from{width:71%}to{width:86%}}
+@keyframes fill{from{width:0}}
 .ok{animation:pop .6s cubic-bezier(.2,.8,.2,1) both}
 .tk{stroke-dasharray:40;animation:draw .5s .35s ease-out both}
 .lf{position:absolute;top:60px;width:14px;height:8px;border-radius:8px 0;animation:fall 3.2s linear infinite}
@@ -24,7 +24,7 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 .st{transition:opacity .25s}
 </style>
 
-<link rel="stylesheet" href="xb.css?v=20261207e"><script src="xb-motion.js?v=20261207e"></script><script src="xb-store.js?v=20261207e"></script>
+<link rel="stylesheet" href="xb.css?v=20261208b"><script src="xb-motion.js?v=20261208b"></script><script src="xb-store.js?v=20261208b"></script>
 <script src="sound.js"></script>
 <script src="dc.js"></script>
 </head><body>
@@ -34,16 +34,16 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 <div style="display: flex; flex-direction: column; align-items: center">
 <div class="ok" style="display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: #4F6644"><svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path class="tk" d="M5 12.5 10 17.5 19 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <h1 class="r1" style="margin: 14px 0 0; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 30px">完成了！</h1>
-<p class="r1" style="margin: 4px 0 0; font-size: 15px; color: #6E685E">孩子・No.01 清嵐・10 分鐘・6 顆星</p>
+<p class="r1" style="margin: 4px 0 0; font-size: 15px; color: #6E685E">{{ rLabel }}・10 分鐘</p>
 <p class="r1" style="margin: 8px 0 0; padding: 4px 12px; border-radius: 12px; background: #EEF2E8; font-size: 13px; color: #3B4D33">用滿 10 分鐘，已計入成就・＋10 雲點</p>
 </div>
 <div class="r2" style="margin-top: 18px; padding: 14px 16px; border-radius: 18px; background: #fff">
-<div style="display: flex; justify-content: space-between; font-size: 14px"><b style="font-weight: 600">七日之雲</b><span style="color: #8A6A3A">6／7 天</span></div>
-<div style="margin-top: 10px; height: 8px; border-radius: 4px; background: #ECE6DB; overflow: hidden"><div class="fill" style="width: 86%; height: 100%; border-radius: 4px; background: #A8875A"></div></div>
-<p style="margin: 8px 0 0; font-size: 13px; color: #6E685E">明天再用一次，就拿到這枚獎章。</p>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><b style="font-weight: 600">七日之雲</b><span style="color: #8A6A3A">{{ st }}／7 天</span></div>
+<div style="margin-top: 10px; height: 8px; border-radius: 4px; background: #ECE6DB; overflow: hidden"><div class="fill" style="width: {{ pct }}%; height: 100%; border-radius: 4px; background: #A8875A"></div></div>
+<p style="margin: 8px 0 0; font-size: 13px; color: #6E685E">{{ next }}</p>
 </div>
 <div class="r2" style="margin-top: 12px; padding: 14px 16px; border-radius: 18px; background: #fff">
-<p style="margin: 0; font-size: 14px; font-weight: 600">孩子今天感覺怎麼樣？</p>
+<p style="margin: 0; font-size: 14px; font-weight: 600">{{ ask }}</p>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px">
 <sc-for list="{{ feels }}" as="f" hint-placeholder-count="3">
 <button class="chip" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="{{ f.style }}">{{ f.label }}</button>
@@ -69,8 +69,10 @@ class Component extends DCLogic {
   constructor(p){ super(p); this.state = { feel: 0, done: [false, false, false] }; }
   renderVals() {
     const F = ['舒服', '普通', '不太舒服'], S = ['拔下導流罩', '取出藥杯，泡水刷洗', '換一支新棉芯'], s = this.state;
+    const r = XBS.run(), P = XBS.person(r.who), n = Math.min(7, P.streak);
     return {
-      feels: F.map((l, i) => ({ label: l, on: s.feel === i ? 'true' : 'false', pick: () => this.setState({ feel: i }),
+      ...XBS.runVals(), st: n, pct: Math.round(n / 7 * 100), next: P.left7 ? '再連續用 ' + P.left7 + ' 天，就拿到這枚獎章。' : '拿到了！去成就看看。', ask: (P.id === 'kid' ? P.who : '') + '今天感覺怎麼樣？',
+      feels: F.map((l, i) => ({ label: l, on: s.feel === i ? 'true' : 'false', pick: () => { XBS.setFeel(l); this.setState({ feel: i }); },
         style: 'min-height:44px;border-radius:12px;font:inherit;font-size:14px;cursor:pointer;color:#1F1D1A;border:1.5px solid ' + (s.feel === i ? '#4F6644' : '#E4DDD1') + ';background:' + (s.feel === i ? '#EEF2E8' : '#fff') })),
       steps: S.map((l, i) => ({ label: l, on: s.done[i] ? 'true' : 'false', isDone: s.done[i], notDone: !s.done[i], num: i + 1,
         toggle: () => { const a = s.done.slice(); a[i] = !a[i]; this.setState({ done: a }); },

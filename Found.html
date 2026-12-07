@@ -26,7 +26,7 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 .cta{transition:transform .15s}.cta:active{transform:scale(.97)}
 </style>
 
-<link rel="stylesheet" href="xb.css?v=20261207e"><script src="xb-motion.js?v=20261207e"></script><script src="xb-store.js?v=20261207e"></script>
+<link rel="stylesheet" href="xb.css?v=20261208b"><script src="xb-motion.js?v=20261208b"></script><script src="xb-store.js?v=20261208b"></script>
 <script src="sound.js"></script>
 <script src="dc.js"></script>
 </head><body>
@@ -71,7 +71,8 @@ class Component extends DCLogic {
       ['No.02', '玉容', '養榮潤色', '由內而外，氣色自來', 'img/bottle2.webp', 'rgba(150,95,85,.45)'],
       ['No.03', '潤金', '潤肺生津', '金水相生，喉間回甘', 'img/bottle3.webp', 'rgba(190,120,60,.45)'],
       ['No.04', '棲月', '寧心安神', '一枕月色，緩緩入眠', 'img/bottle4.webp', 'rgba(215,175,105,.5)']];
-    const b = B[Math.max(0, idx)];
+    const n = this.props.scanned ? Math.max(0, idx) : XBS.run().b, b = B[n];
+    if (!this.saved) { this.saved = true; XBS.setBottle(n); }
     return { no: b[0], name: b[1], effect: b[2], line: b[3], img: b[4], glow: b[5], alt: b[0] + ' ' + b[1] + ' 藥瓶' };
   }
 }

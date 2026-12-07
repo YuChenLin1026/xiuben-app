@@ -27,7 +27,7 @@ a{color:#fff}a:hover{color:#E3EBDC}
 .btn{transition:transform .15s}.btn:active{transform:scale(.95)}
 </style>
 
-<link rel="stylesheet" href="xb.css?v=20261207e"><script src="xb-motion.js?v=20261207e"></script><script src="xb-store.js?v=20261207e"></script>
+<link rel="stylesheet" href="xb.css?v=20261208b"><script src="xb-motion.js?v=20261208b"></script><script src="xb-store.js?v=20261208b"></script>
 <script src="sound.js"></script>
 <script src="dc.js"></script>
 </head><body>
@@ -62,10 +62,13 @@ a{color:#fff}a:hover{color:#E3EBDC}
 <sc-if value="{{ looking }}" hint-placeholder-val="{{ false }}">
 <div role="status" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 88px; border-radius: 24px; background: rgba(255,255,255,.12); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.18); font-size: 16px"><span class="dotp"></span>正在找瓶蓋上的圖案⋯</div>
 </sc-if>
-<div style="display: flex; justify-content: center; gap: 18px; margin-top: 12px">
-<button class="btn" onClick="{{ used }}" style="min-height: 40px; border: 0; background: none; color: rgba(255,255,255,.8); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer">（原型）模擬掃到用過的</button>
-<button class="btn" onClick="{{ rescan }}" style="min-height: 40px; border: 0; background: none; color: rgba(255,255,255,.8); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer">換一瓶</button>
+<p style="margin: 14px 0 8px; text-align: center; font-size: 14px; color: rgba(255,255,255,.82)">（原型）手邊沒有藥瓶？點一瓶</p>
+<div role="group" aria-label="模擬掃到哪一瓶" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px">
+<sc-for list="{{ picks }}" as="o" hint-placeholder-count="4">
+<button class="btn gd" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" aria-label="模擬掃到{{ o.name }}" style="display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 48px; border-radius: 16px; color: #fff; font: inherit; font-size: 14px; cursor: pointer; outline: {{ o.line }}"><img src="{{ o.img }}" alt="" style="height: 26px">{{ o.name }}</button>
+</sc-for>
 </div>
+<button class="btn" onClick="{{ used }}" style="display: block; min-height: 40px; margin: 2px auto -14px; border: 0; background: none; color: rgba(255,255,255,.72); font: inherit; font-size: 13px; cursor: pointer">（原型）模擬掃到用過的藥瓶</button>
 </div>
 <sc-if value="{{ showUsed }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; background: rgba(0,0,0,.5)"></div>
@@ -86,14 +89,15 @@ a{color:#fff}a:hover{color:#E3EBDC}
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { u: false, cam: false, msg: '', f: -1 }; }
   componentDidMount(){
+    // 開不了相機（例如連著機器 Wi-Fi）：1.6 秒後示範掃到清嵐，流程才不會卡住
+    this.demo = setTimeout(() => { if (this.state.f < 0 && !this.state.cam) this.setState({ f: 0 }); }, 1600);
     const md = navigator.mediaDevices;
-    if (!md || !md.getUserMedia) { this.setState({ msg: '這個瀏覽器開不了相機，先用下面的按鈕模擬。' }); return; }
+    if (!md || !md.getUserMedia) { this.setState({ msg: '這個瀏覽器開不了相機，先點下面的藥瓶模擬。' }); return; }
     md.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }).then(st => {
       this.st = st; const v = document.getElementById('camv'); if (!v) return;
       v.srcObject = st; v.play().catch(() => {}); this.setState({ cam: true, msg: '' }); this.loadQR();
-    }).catch(() => this.setState({ msg: '沒有拿到相機權限。可以到設定允許相機，或先用下面的按鈕模擬。' }));
+    }).catch(() => this.setState({ msg: '沒有拿到相機權限。可以到設定允許相機，或先點下面的藥瓶模擬。' }));
     addEventListener('pagehide', () => this.componentWillUnmount());
-    this.demo = setTimeout(() => { if (this.state.f < 0 && !this.state.cam) this.setState({ f: 0 }); }, 1600);
   }
   componentWillUnmount(){ clearInterval(this.iv); if (this.st) this.st.getTracks().forEach(t => t.stop()); }
   loadQR(){
@@ -113,7 +117,7 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, B = [['No.01', '清嵐', '宣竅清息'], ['No.02', '玉容', '養榮潤色'], ['No.03', '潤金', '潤肺生津'], ['No.04', '棲月', '寧心安神']], b = B[Math.max(0, s.f)];
     return { backHref: /Who\.html/.test(document.referrer) ? 'Who.html' : 'Home.html', found: s.f >= 0, looking: s.f < 0, fImg: 'img/bottle' + (Math.max(0, s.f) + 1) + '.webp', fTag: s.cam ? '找到了・' + b[0] : '（示範）找到了・' + b[0], fName: b[1], fEff: b[2] + '・按 ＋ 用這瓶',
-      fHref: 'Found.html?scanned=' + encodeURIComponent(b[0] + ' ' + b[1]), rescan: () => this.setState({ f: -1 }),
+      fHref: 'Found.html?scanned=' + encodeURIComponent(b[0] + ' ' + b[1]), picks: B.map((x, i) => ({ name: x[1], img: 'img/bottle' + (i + 1) + '.webp', on: s.f === i ? 'true' : 'false', line: s.f === i ? '2px solid #CFE3BF' : 'none', pick: () => this.setState({ f: i, msg: '' }) })),
       showUsed: !!s.u, used: () => this.setState({ u: true }), close: () => this.setState({ u: false }), noCam: !s.cam, msg: s.msg,
       vidStyle: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:' + (s.cam ? 'block' : 'none') };
   }

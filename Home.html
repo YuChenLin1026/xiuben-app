@@ -26,7 +26,7 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 .mb{transition:transform .15s,border-color .2s,background .2s}.mb:active{transform:scale(.96)}
 </style>
 
-<link rel="stylesheet" href="xb.css?v=20261207e"><script src="xb-motion.js?v=20261207e"></script><script src="xb-store.js?v=20261207e"></script>
+<link rel="stylesheet" href="xb.css?v=20261208b"><script src="xb-motion.js?v=20261208b"></script><script src="xb-store.js?v=20261208b"></script>
 <script src="sound.js"></script>
 <script src="dc.js"></script>
 </head><body>
@@ -73,8 +73,8 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 <div class="r2 rail" id="banners" style="display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px; scroll-padding: 0 20px">
 <a class="bn" href="Badge.html?b=3" style="flex: none; position: relative; width: 300px; height: 136px; scroll-snap-align: start; border-radius: 22px; overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(150deg, #4C5F43, #2F3D2A)">
 <img src="img/badge/b4.png" alt="" style="position: absolute; right: -6px; top: 8px; width: 128px; height: 128px; object-fit: contain; filter: drop-shadow(0 8px 12px rgba(0,0,0,.35))">
-<span style="position: absolute; left: 18px; top: 18px; width: 170px"><span style="display: block; font-size: 14px; color: #CFE3BF">挑戰中</span><b style="display: block; margin-top: 2px; font-size: 22px; font-weight: 700">七日之雲</b><span style="display: block; margin-top: 4px; font-size: 15px; color: rgba(255,255,255,.8)">再 2 天，＋100 雲點</span></span>
-<span style="position: absolute; left: 18px; bottom: 16px; display: flex; gap: 5px"><i style="width: 18px; height: 6px; border-radius: 3px; background: #CFE3BF"></i><i style="width: 18px; height: 6px; border-radius: 3px; background: #CFE3BF"></i><i style="width: 18px; height: 6px; border-radius: 3px; background: #CFE3BF"></i><i style="width: 18px; height: 6px; border-radius: 3px; background: #CFE3BF"></i><i style="width: 18px; height: 6px; border-radius: 3px; background: #CFE3BF"></i><i style="width: 18px; height: 6px; border-radius: 3px; background: #CFE3BF"></i><i style="width: 18px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.25)"></i></span>
+<span style="position: absolute; left: 18px; top: 18px; width: 170px"><span style="display: block; font-size: 14px; color: #CFE3BF">挑戰中</span><b style="display: block; margin-top: 2px; font-size: 22px; font-weight: 700">七日之雲</b><span style="display: block; margin-top: 4px; font-size: 15px; color: rgba(255,255,255,.8)">{{ left7 }}</span></span>
+<span style="position: absolute; left: 18px; bottom: 16px; display: flex; gap: 5px"><sc-for list="{{ bars7 }}" as="x" hint-placeholder-count="7"><i style="{{ x.s }}"></i></sc-for></span>
 </a>
 <a class="bn" href="Box.html" style="flex: none; position: relative; width: 300px; height: 136px; scroll-snap-align: start; border-radius: 22px; overflow: hidden; color: #1F1D1A; text-decoration: none; background: linear-gradient(150deg, #F7EEDD, #E6D6B8)">
 <img src="img/box.webp" alt="" style="position: absolute; right: -24px; bottom: -6px; width: 200px">
@@ -163,6 +163,7 @@ class Component extends DCLogic {
     return {
       devImg: blk ? 'img/device_k.webp' : 'img/device.webp', devName: '岫本・' + (blk ? '黑色款' : '綠色款'),
       date: '11 月 26 日・星期四', hello: greet + (P.id === 'kid' ? '，' + P.name : (P.name !== '我' ? '，' + P.name : '')),
+      left7: P.left7 ? '再 ' + P.left7 + ' 天，＋50 雲點' : '拿到了，＋50 雲點', bars7: [0, 1, 2, 3, 4, 5, 6].map(i => ({ s: 'width:18px;height:6px;border-radius:3px;background:' + (i < P.streak ? '#CFE3BF' : 'rgba(255,255,255,.25)') })),
       p: P, notUsed: !P.usedToday, used: P.usedToday, todayColor: P.usedToday ? '#3B4D33' : '#B4553F',
       swAria: '切換使用者，現在是' + P.who, sw: this.state.sw, openSw: () => this.setState({ sw: true }), closeSw: () => this.setState({ sw: false }),
       manageLabel: kid ? '管理綁定的小孩' : '＋ 綁定一位小孩',

@@ -25,7 +25,7 @@ a{color:#E7CF9D}a:hover{color:#fff}
 .btn{transition:transform .15s}.btn:active{transform:scale(.97)}
 </style>
 
-<link rel="stylesheet" href="xb.css?v=20261207e"><script src="xb-motion.js?v=20261207e"></script><script src="xb-store.js?v=20261207e"></script>
+<link rel="stylesheet" href="xb.css?v=20261208b"><script src="xb-motion.js?v=20261208b"></script><script src="xb-store.js?v=20261208b"></script>
 <script src="sound.js"></script>
 <script src="dc.js"></script>
 </head><body>
@@ -61,11 +61,11 @@ class Component extends DCLogic {
   constructor(p){ super(p); this.state = { copied: false }; }
   renderVals() {
     // 九枚獎章：[名稱, 已獲得日期或空, 說明, 進度目前, 進度目標, 單位, 獎勵雲點, 一起完成]
-    const B = [
+    const P7 = XBS.person(), B = [
       ['初次出岫', '11 月 18 日', '第一次用岫本，用滿 10 分鐘。', 1, 1, '次', 30, '我'],
       ['家人同行', '11 月 24 日', '同一天裡，大人和綁定的小孩都用了一次岫本。', 1, 1, '天', 50, '我、孩子'],
       ['雲朵小達人', '11 月 25 日', '跟著雲朵呼吸的小遊戲，玩滿 3 次。', 3, 3, '次', 30, '孩子'],
-      ['七日之雲', '', '連續 7 天，每天都用滿 10 分鐘。', 6, 7, '天', 100, ''],
+      ['七日之雲', P7.left7 ? '' : '今天', '連續 7 天，每天都用滿 10 分鐘。', Math.min(7, P7.streak), 7, '天', 50, P7.who],
       ['四瓶集齊', '', '清嵐、玉容、潤金、棲月四款都用過一次。', 3, 4, '款', 80, ''],
       ['洗得乾淨', '', '用完後勾選「取出藥杯，泡水刷洗」10 次。', 7, 10, '次', 60, ''],
       ['百分鐘', '', '累積使用 100 分鐘。', 70, 100, '分', 80, ''],
@@ -79,11 +79,11 @@ class Component extends DCLogic {
       when: got ? b[1] + '獲得' : '還沒拿到',
       k1: got ? '一起完成' : '進度', v1: got ? b[7] : b[3] + '／' + b[4] + ' ' + b[5] + '，還差 ' + (b[4] - b[3]) + ' ' + b[5],
       bar: 'display:block;height:100%;border-radius:3px;background:#E7CF9D;width:' + Math.round(b[3] / b[4] * 100) + '%',
-      k2: got ? '獲得' : '拿到可得', v2: '＋' + b[6] + ' 雲點',
-      goHref: got ? 'Rewards.html' : 'Who.html', goLabel: got ? '用雲點兌換' : '現在去用',
+      k2: got ? '獲得' : '拿到可得', v2: '＋50 雲點',
+      goHref: got ? 'Rewards.html' : 'Scan.html', goLabel: got ? '用雲點兌換' : '現在去用',
       shareLabel: S.copied ? '已複製' : '分享',
       share: () => {
-        const text = got ? '我們家在岫本拿到「' + b[0] + '」獎章了！' + b[2] : '我們家正在挑戰岫本的「' + b[0] + '」獎章：' + b[2];
+        const text = got ? '我在岫本拿到「' + b[0] + '」獎章了！' + b[2] : '我正在挑戰岫本的「' + b[0] + '」獎章：' + b[2];
         if (navigator.share) { navigator.share({ title: '岫本・' + b[0], text }).catch(() => {}); return; }
         const done = () => { this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 1600); };
         if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();

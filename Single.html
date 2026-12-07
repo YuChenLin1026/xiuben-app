@@ -20,7 +20,7 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 .add{transition:transform .15s}.add:active{transform:scale(.97)}
 </style>
 
-<link rel="stylesheet" href="xb.css?v=20261207e"><script src="xb-motion.js?v=20261207e"></script><script src="xb-store.js?v=20261207e"></script>
+<link rel="stylesheet" href="xb.css?v=20261208b"><script src="xb-motion.js?v=20261208b"></script><script src="xb-store.js?v=20261208b"></script>
 <script src="sound.js"></script>
 <script src="dc.js"></script>
 </head><body>
@@ -73,14 +73,14 @@ class Component extends DCLogic {
   constructor(p){ super(p); let fav = []; try { fav = JSON.parse(localStorage.getItem('xiuben.fav') || '[]'); } catch (e) {}
     this.state = { i: Math.max(0, Math.min(3, parseInt(p.i, 10) || 0)), k: 0, q: 1, fav }; }
   renderVals() {
-    const B = [['No.01', '清嵐', '宣竅清息', '一呼一吸，如入山林', '#E4EDDC', '#C9DBBE', '薄荷・青草'], ['No.02', '玉容', '養榮潤色', '由內而外，氣色自來', '#F1E3DD', '#DCC1B6', '玫瑰・紅棗'], ['No.03', '潤金', '潤肺生津', '金水相生，喉間回甘', '#F2E6D6', '#DCC3A1', '梨・百合'], ['No.04', '棲月', '寧心安神', '一枕月色，緩緩入眠', '#ECE7DC', '#D6CBB4', '薰衣草・酸棗仁']];
+    const B = [['No.01', '清嵐', '宣竅清息', '一呼一吸，如入山林', '#E4EDDC', '#C9DBBE'], ['No.02', '玉容', '養榮潤色', '由內而外，氣色自來', '#F1E3DD', '#DCC1B6'], ['No.03', '潤金', '潤肺生津', '金水相生，喉間回甘', '#F2E6D6', '#DCC3A1'], ['No.04', '棲月', '寧心安神', '一枕月色，緩緩入眠', '#ECE7DC', '#D6CBB4']];
     const K = [['一瓶', 240], ['同款四瓶', 880]], s = this.state, b = B[s.i], S = window.XBS, fmt = n => 'NT$' + n.toLocaleString('en-US');
     const favOn = s.fav.includes(s.i);
     return {
       tint1: b[4], tint2: b[5],
       shots: B.map((x, i) => ({ src: 'img/bottle' + (i + 1) + '.webp', alt: x[0] + ' ' + x[1] + ' 藥瓶',
         style: 'position:absolute;left:34px;top:108px;height:270px;filter:drop-shadow(0 26px 26px rgba(40,40,20,.28));transition:opacity .45s ease,transform .6s cubic-bezier(.16,1,.3,1);opacity:' + (s.i === i ? 1 : 0) + ';transform:translateY(' + (s.i === i ? 0 : 18) + 'px) scale(' + (s.i === i ? 1 : .94) + ')' })),
-      specs: [{ k: '容量', v: '6 mL' }, { k: '一瓶', v: '用一次' }, { k: '香氣', v: b[6] }, { k: '功效', v: b[2] }],
+      specs: [{ k: '容量', v: '6 mL' }, { k: '一瓶', v: '用一次' }, { k: '時間', v: '10 分鐘' }, { k: '功效', v: b[2] }],
       no: b[0], name: b[1], eff: b[2], line: b[3], unit: fmt(K[s.k][1]),
       tabs: B.map((x, i) => ({ label: x[1], img: 'img/bottle' + (i + 1) + '.webp', on: s.i === i ? 'true' : 'false', pick: () => this.setState({ i }),
         style: 'flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 6px;border-radius:16px;font:inherit;color:#1F1D1A;cursor:pointer;border:2px solid ' + (s.i === i ? '#4F6644' : 'transparent') + ';background:#fff' })),

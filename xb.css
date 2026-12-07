@@ -222,3 +222,6 @@ img.dev{view-transition-name:xb-device}
   50%{background-position:30% 10%,60% 40%,100% 80%}
   100%{background-position:70% 30%,0% 0%,-10% 110%}}
 @media (prefers-reduced-motion:reduce){#screen::after,.hero::after,#screen::before{animation:none !important}}
+
+/* 開關的圓鈕保持實心白，不套毛玻璃 */
+#screen>div:first-child[style] .sw>i[style]{background:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:0 2px 4px rgba(0,0,0,.2) !important}

@@ -62,13 +62,54 @@
   try { var as = new URLSearchParams(location.search).get('as'); if (as === 'kid' || as === 'me') localStorage.setItem(PK, as); } catch (e) {}
   S.profile = function () { var p = 'me'; try { p = localStorage.getItem(PK) || 'me'; } catch (e) {} return p === 'kid' && S.kidBound() ? 'kid' : 'me'; };
   S.setProfile = function (p) { try { localStorage.setItem(PK, p); } catch (e) {} };
-  // 示範資料（原型）：每個人自己的雲點、這週、今天
+  // 綁定的小孩：稱呼、坐著時機身高度（0 收合 250／1 拉高 50／2 拉高 100）
+  var KI = 'xiuben.kidinfo', RK = 'xiuben.run', LK = 'xiuben.log';
+  var HS = [['收合', 250], ['拉高 50 mm', 300], ['拉高 100 mm', 350]];
+  function rd(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function wr(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  S.kidInfo = function () { return Object.assign({ name: '孩子', h: 0, bg: '#E3EBDC', fg: '#3B4D33' }, rd(KI, {})); };
+  S.setKidInfo = function (o) { wr(KI, o); };
+  // 今天在這支手機上完成的使用（隔天自動歸零，示範資料才不會一直累積）
+  function today() { return new Date().toDateString(); }
+  function dayLog() { var l = rd(LK, null); return l && l.day === today() ? l : { day: today(), runs: [], spent: {}, got: {} }; }
+  // 示範資料（原型）：每個人自己的雲點、這週、連續天數、紀錄；再加上今天真的做完的
   S.person = function (p) {
     p = p || S.profile();
-    var me = userName();
-    return p === 'kid'
-      ? { id: 'kid', name: '孩子', who: '孩子', ini: '孩', pts: 120, week: [1, 1, 1, 0, 0, 0, 0], usedToday: false, today: '今天還沒用', todaySub: '上次：No.01 清嵐・昨晚 20:28', height: '機身收合 250 mm', meta: '7 歲・機身收合 250 mm', bg: '#E3EBDC', fg: '#3B4D33' }
-      : { id: 'me', name: me || '我', who: '我', ini: me ? me.slice(0, 1) : '我', pts: 200, week: [1, 0, 1, 1, 0, 0, 0], usedToday: true, today: '早上 7:40 用過', todaySub: 'No.04 棲月・10 分鐘', height: '機身拉高 50 mm', meta: '帳號本人・機身拉高 50 mm', bg: '#F1E6D6', fg: '#6B4E25' };
+    var me = userName(), k = S.kidInfo(), l = dayLog(), o;
+    if (p === 'kid') o = { id: 'kid', name: k.name, who: k.name, ini: k.name.slice(0, 1), pts: 120, week: [1, 1, 1, 0, 0, 0, 0], streak: 5, h: k.h, bg: k.bg, fg: k.fg, top: '清嵐',
+      logs: [[0, '昨天 20:28', '舒服'], [0, '前天 20:31', '舒服']] };
+    else o = { id: 'me', name: me || '我', who: '我', ini: me ? me.slice(0, 1) : '我', pts: 200, week: [1, 0, 1, 1, 0, 0, 0], streak: 2, h: 1, bg: '#F1E6D6', fg: '#6B4E25', top: '棲月',
+      logs: [[3, '今天 07:40', '普通'], [2, '昨天 07:52', '舒服']] };
+    var mine = l.runs.filter(function (r) { return r.who === o.id; });
+    if (mine.length && !o.week[3]) { o.week[3] = 1; o.streak++; }
+    o.logs = mine.map(function (r) { return [r.b, '今天 ' + r.at, r.feel || '舒服']; }).reverse().concat(o.logs);
+    o.pts += mine.length * 10 - (l.spent[o.id] || 0);
+    o.got = l.got[o.id] || [];
+    o.usedToday = !!o.week[3];
+    var a = o.logs[0], b = BOTTLES[a[0]], nm = b.no + ' ' + b.name;
+    o.today = o.usedToday ? a[1] + ' 用過' : '今天還沒用';
+    o.todaySub = o.usedToday ? nm + '・10 分鐘' : '上次：' + nm + '・' + a[1];
+    o.hName = HS[o.h][0]; o.mm = HS[o.h][1];
+    o.meta = (p === 'kid' ? '綁定的小孩' : '帳號本人') + '・機身' + o.hName;
+    o.left7 = Math.max(0, 7 - o.streak);
+    return o;
   };
+  S.redeem = function (i, cost) { var l = dayLog(), id = S.profile(); l.spent[id] = (l.spent[id] || 0) + cost; l.got[id] = (l.got[id] || []).concat(i); wr(LK, l); if (i === 0) S.setCoupon(true); };
+  // ---------- 這一次使用：掃到哪一瓶、誰用、有沒有做完 ----------
+  S.setBottle = function (i) { wr(RK, { b: i }); };
+  S.run = function () { return rd(RK, { b: 0 }); };
+  S.startRun = function () { var r = S.run(); wr(RK, { b: r.b, who: S.profile(), id: Date.now() }); };
+  S.finishRun = function () {   // 同一次只記一次，重新整理完成頁也不會重複加點
+    var r = S.run(); if (!r.id || r.done) return;
+    r.done = true; wr(RK, r);
+    var d = new Date(), l = dayLog(); l.runs.push({ id: r.id, who: r.who, b: r.b, at: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') }); wr(LK, l);
+  };
+  S.setFeel = function (f) { var r = S.run(), l = dayLog(); l.runs.forEach(function (x) { if (x.id === r.id) x.feel = f; }); wr(LK, l); };
+  S.runVals = function () {
+    var r = S.run(), P = S.person(r.id ? r.who : undefined), b = BOTTLES[r.b] || BOTTLES[0];
+    return { rIni: P.ini, rBg: P.bg, rFg: P.fg, rLabel: P.who + '・' + b.no + ' ' + b.name, rStory: b.name + '：' + ['山裡的一陣風', '由內而外，氣色自來', '金水相生，喉間回甘', '一枕月色，緩緩入眠'][r.b || 0] };
+  };
+  // 出霧頁用滿時間才會出現「完成」，按下去才算一次（網站版、機器版共用）
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="Done.html"]'); if (a) S.finishRun(); }, true);
   window.XBS = S;
 })();

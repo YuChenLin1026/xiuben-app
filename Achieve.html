@@ -18,7 +18,7 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 .pt{animation:count .6s .2s both}
 </style>
 
-<link rel="stylesheet" href="xb.css?v=20261207e"><script src="xb-motion.js?v=20261207e"></script><script src="xb-store.js?v=20261207e"></script>
+<link rel="stylesheet" href="xb.css?v=20261208b"><script src="xb-motion.js?v=20261208b"></script><script src="xb-store.js?v=20261208b"></script>
 <script src="sound.js"></script>
 <script src="dc.js"></script>
 </head><body>
@@ -60,7 +60,7 @@ class Component extends DCLogic {
     const P = window.XBS.person();
     const B = [
       ['岫', '初次出岫', '已獲得', 1, '#3F5A2C'], ['同', '家人同行', '已獲得', 1, '#5A3A2A'], ['雲', '雲朵小達人', '已獲得', 1, '#2E4F5E'],
-      ['七', '七日之雲', '6／7 天', 0, '#3F5A2C'], ['四', '四瓶集齊', '3／4 款', 0, '#6A3D18'], ['淨', '洗得乾淨', '7／10 次', 0, '#2E4F5E'],
+      ['七', '七日之雲', P.left7 ? P.streak + '／7 天' : '已獲得', P.left7 ? 0 : 1, '#3F5A2C'], ['四', '四瓶集齊', '3／4 款', 0, '#6A3D18'], ['淨', '洗得乾淨', '7／10 次', 0, '#2E4F5E'],
       ['百', '百分鐘', '70／100 分', 0, '#5A3A2A'], ['月', '月見', '9／30 天', 0, '#3B3550'], ['山', '四季常在', '1／4 季', 0, '#3F5A2C']];
     return { pini: P.ini, pwho: P.who, pbg: P.bg, pfg: P.fg, pts: P.pts, swAria: '現在看' + P.who + '的資料，點一下切換', swap: () => { if (!window.XBS.kidBound()) { location.href = 'Family.html'; return; } window.XBS.setProfile(P.id === 'me' ? 'kid' : 'me'); this.setState({ v: (this.state.v || 0) + 1 }); }, badges: B.map((b, i) => ({ href: 'Badge.html?b=' + i, ch: b[0], name: b[1], prog: b[2], got: !!b[3], gid: 'g' + i, img: 'img/badge/b' + (i + 1) + '.png', imgStyle: 'display:block;width:96px;height:96px;object-fit:contain;' + (b[3] ? 'filter:drop-shadow(0 6px 8px rgba(60,50,30,.18))' : 'filter:grayscale(1) brightness(1.08);opacity:.45'),
       g1: b[3] ? '#B89462' : '#CFC8BC', g2: b[3] ? '#F1DDB0' : '#E6E0D6', enamel: b[3] ? b[4] : '#E2DCD1', ink: b[3] ? '#F4E6C6' : '#B5AEA2',
