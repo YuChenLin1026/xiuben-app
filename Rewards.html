@@ -21,6 +21,7 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}.more.open{grid-template-rows:1fr}.more>div{overflow:hidden}
 </style>
 
+<link rel="stylesheet" href="xb.css?v=20261207e"><script src="xb-motion.js?v=20261207e"></script><script src="xb-store.js?v=20261207e"></script>
 <script src="sound.js"></script>
 <script src="dc.js"></script>
 </head><body>
@@ -29,7 +30,7 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 <a href="Achieve.html" style="display: inline-flex; align-items: center; gap: 2px; min-height: 44px; font-size: 17px; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>成就</a>
 <div class="r1" style="display: flex; align-items: flex-end; justify-content: space-between; margin-top: 4px">
 <h1 style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 30px">兌換</h1>
-<span style="font-size: 14px; color: #6E685E">全家雲點 <b class="pts {{ bumpCls }}" style="font-family: 'Noto Serif TC', serif; font-size: 24px; color: #8A6A3A">{{ pts }}</b></span>
+<span style="font-size: 14px; color: #6E685E">雲點 <b class="pts {{ bumpCls }}" style="font-family: 'Noto Serif TC', serif; font-size: 24px; color: #8A6A3A">{{ pts }}</b></span>
 </div>
 <div class="r2" style="margin-top: 12px; border-radius: 16px; background: #fff; overflow: hidden">
 <button onClick="{{ toggleHow }}" aria-expanded="{{ howExp }}" style="display: flex; align-items: center; width: 100%; min-height: 48px; padding: 0 16px; border: 0; background: none; font: inherit; font-size: 14px; color: #1F1D1A; cursor: pointer; text-align: left"><span style="flex: 1">怎麼拿雲點？</span><span style="color: #8A8478">{{ howSign }}</span></button>

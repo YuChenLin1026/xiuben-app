@@ -24,6 +24,7 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 .st{transition:opacity .25s}
 </style>
 
+<link rel="stylesheet" href="xb.css?v=20261207e"><script src="xb-motion.js?v=20261207e"></script><script src="xb-store.js?v=20261207e"></script>
 <script src="sound.js"></script>
 <script src="dc.js"></script>
 </head><body>
@@ -37,9 +38,9 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 <p class="r1" style="margin: 8px 0 0; padding: 4px 12px; border-radius: 12px; background: #EEF2E8; font-size: 13px; color: #3B4D33">用滿 10 分鐘，已計入成就・＋10 雲點</p>
 </div>
 <div class="r2" style="margin-top: 18px; padding: 14px 16px; border-radius: 18px; background: #fff">
-<div style="display: flex; justify-content: space-between; font-size: 14px"><b style="font-weight: 600">全家：七日之雲</b><span style="color: #8A6A3A">6／7 天</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><b style="font-weight: 600">七日之雲</b><span style="color: #8A6A3A">6／7 天</span></div>
 <div style="margin-top: 10px; height: 8px; border-radius: 4px; background: #ECE6DB; overflow: hidden"><div class="fill" style="width: 86%; height: 100%; border-radius: 4px; background: #A8875A"></div></div>
-<p style="margin: 8px 0 0; font-size: 13px; color: #6E685E">明天再用一次，全家就拿到這枚獎章。</p>
+<p style="margin: 8px 0 0; font-size: 13px; color: #6E685E">明天再用一次，就拿到這枚獎章。</p>
 </div>
 <div class="r2" style="margin-top: 12px; padding: 14px 16px; border-radius: 18px; background: #fff">
 <p style="margin: 0; font-size: 14px; font-weight: 600">孩子今天感覺怎麼樣？</p>
@@ -53,7 +54,7 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 <p style="margin: 0 0 4px; font-size: 14px; font-weight: 600">收起來前</p>
 <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
 <button onClick="{{ s.toggle }}" aria-pressed="{{ s.on }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; border: 0; background: none; font: inherit; color: #1F1D1A; cursor: pointer; text-align: left">
-<span style="{{ s.box }}">{{ s.mark }}</span><span class="st" style="{{ s.txt }}">{{ s.label }}</span>
+<span style="{{ s.box }}"><sc-if value="{{ s.isDone }}" hint-placeholder-val="{{ false }}"><svg class="xb-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if><sc-if value="{{ s.notDone }}" hint-placeholder-val="{{ true }}">{{ s.num }}</sc-if></span><span class="st" style="{{ s.txt }}">{{ s.label }}</span>
 </button>
 </sc-for>
 </div>
@@ -71,7 +72,7 @@ class Component extends DCLogic {
     return {
       feels: F.map((l, i) => ({ label: l, on: s.feel === i ? 'true' : 'false', pick: () => this.setState({ feel: i }),
         style: 'min-height:44px;border-radius:12px;font:inherit;font-size:14px;cursor:pointer;color:#1F1D1A;border:1.5px solid ' + (s.feel === i ? '#4F6644' : '#E4DDD1') + ';background:' + (s.feel === i ? '#EEF2E8' : '#fff') })),
-      steps: S.map((l, i) => ({ label: l, on: s.done[i] ? 'true' : 'false', mark: s.done[i] ? '✓' : i + 1,
+      steps: S.map((l, i) => ({ label: l, on: s.done[i] ? 'true' : 'false', isDone: s.done[i], notDone: !s.done[i], num: i + 1,
         toggle: () => { const a = s.done.slice(); a[i] = !a[i]; this.setState({ done: a }); },
         box: 'flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:13px;transition:background .25s,color .25s;' + (s.done[i] ? 'background:#4F6644;color:#fff' : 'background:#EFE9DE;color:#5E584F'),
         txt: 'font-size:15px;' + (s.done[i] ? 'color:#8A8478;text-decoration:line-through' : '') }))
