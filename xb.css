@@ -229,3 +229,6 @@ img.dev{view-transition-name:xb-device}
 /* 手機上填滿螢幕：寬高由 dc.js 的 fit() 算好 */
 html.xb-phone #screen>div:first-child{width:var(--xb-w) !important;height:var(--xb-h) !important}
 html.xb-phone #screen [style*="width: 134px; height: 5px"]{display:none}
+
+/* 換行時不要讓最後一行只剩一兩個字 */
+#screen *{text-wrap-style:pretty}
