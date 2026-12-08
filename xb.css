@@ -86,17 +86,17 @@ input,textarea{caret-color:var(--xb-green)}
    動畫：點別格 → 凹槽和圓鈕一起橫向滑過去、圖示浮進圓鈕；只動 transform（顯示晶片直接處理，最順）。
    凹槽：.bg 是兩倍寬的玻璃層，正中間用遮罩挖出碗形；外框 .bar 固定、圓角裁切，.bg 在裡面左右平移。 */
 nav.xb-nav{position:absolute !important;left:12px;right:12px;bottom:22px;height:66px;display:grid;grid-template-columns:repeat(5,1fr);
-  padding:0;border:0;isolation:isolate;--k:0;--slot:73.2px}
+  padding:0;border:0;isolation:isolate;--k:0;--slot:calc((var(--xb-w,390px) - 24px) / 5)}
 nav.xb-nav:has(>a:nth-of-type(2)[aria-current="page"]){--k:1}
 nav.xb-nav:has(>a:nth-of-type(3)[aria-current="page"]){--k:2}
 nav.xb-nav:has(>a:nth-of-type(4)[aria-current="page"]){--k:3}
 nav.xb-nav:has(>a:nth-of-type(5)[aria-current="page"]){--k:4}
 nav.xb-nav>.bar{position:absolute;inset:0;z-index:0;border-radius:33px;overflow:hidden;box-shadow:0 12px 24px -12px rgba(20,28,16,.35)}
-nav.xb-nav>.bar>.bg{position:absolute;left:0;top:0;width:732px;height:66px;
+nav.xb-nav>.bar>.bg{position:absolute;left:0;top:0;width:1000px;height:66px;
   background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(246,248,242,.5));
   -webkit-backdrop-filter:blur(24px) saturate(1.9);backdrop-filter:blur(24px) saturate(1.9);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22732%22%20height%3D%2266%22%20viewBox%3D%220%200%20732%2066%22%3E%3Cpath%20d%3D%22M0%200H310C330%200%20328%2035%20366%2035C404%2035%20402%200%20422%200H732V66H0Z%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") no-repeat 0 0/732px 66px;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22732%22%20height%3D%2266%22%20viewBox%3D%220%200%20732%2066%22%3E%3Cpath%20d%3D%22M0%200H310C330%200%20328%2035%20366%2035C404%2035%20402%200%20422%200H732V66H0Z%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") no-repeat 0 0/732px 66px;
-  transform:translateX(calc((var(--k) + .5) * var(--slot) - 366px));transition:transform .42s cubic-bezier(.3,1.1,.4,1);will-change:transform}
+  -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221000%22%20height%3D%2266%22%20viewBox%3D%220%200%201000%2066%22%3E%3Cpath%20d%3D%22M0%200H444C464%200%20462%2035%20500%2035C538%2035%20536%200%20556%200H1000V66H0Z%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") no-repeat 0 0/1000px 66px;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221000%22%20height%3D%2266%22%20viewBox%3D%220%200%201000%2066%22%3E%3Cpath%20d%3D%22M0%200H444C464%200%20462%2035%20500%2035C538%2035%20536%200%20556%200H1000V66H0Z%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") no-repeat 0 0/1000px 66px;
+  transform:translateX(calc((var(--k) + .5) * var(--slot) - 500px));transition:transform .42s cubic-bezier(.3,1.1,.4,1);will-change:transform}
 nav.xb-nav>.dot{position:absolute;z-index:1;left:0;top:-26px;width:58px;height:58px;border-radius:50%;
   background:linear-gradient(160deg,#6F8A60,#465D3C);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 18px -6px rgba(30,50,24,.55);
   transform:translateX(calc((var(--k) + .5) * var(--slot) - 29px));transition:transform .42s cubic-bezier(.3,1.1,.4,1);will-change:transform}
@@ -225,3 +225,7 @@ img.dev{view-transition-name:xb-device}
 
 /* 開關的圓鈕保持實心白，不套毛玻璃 */
 #screen>div:first-child[style] .sw>i[style]{background:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:0 2px 4px rgba(0,0,0,.2) !important}
+
+/* 手機上填滿螢幕：寬高由 dc.js 的 fit() 算好 */
+html.xb-phone #screen>div:first-child{width:var(--xb-w) !important;height:var(--xb-h) !important}
+html.xb-phone #screen [style*="width: 134px; height: 5px"]{display:none}

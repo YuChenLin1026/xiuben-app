@@ -87,11 +87,24 @@
       try { parent.postMessage({ xiuben: 'wheel', deltaY: e.deltaY, deltaX: e.deltaX, deltaMode: e.deltaMode }, '*'); } catch (err) {}
     }, { passive: true });
   }
-  // fit the 390×844 screen to the window
+  // 電腦或產品網站裡：390×844 等比縮放。手機直接開：填滿整個螢幕，版面會跟著變寬或變高，不留黑邊；
+  // 在瀏覽器裡再收掉上面 40px（假狀態列的位置）和下面 10px（假 Home 橫條）。
+  let lastW = 0;
   function fit() {
-    const s = Math.min(innerWidth / 390, innerHeight / 844), el = document.getElementById('screen');
+    const el = document.getElementById('screen'), root = document.documentElement, iw = innerWidth, ih = innerHeight;
+    const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+    if (typing && iw === lastW) return;   // 鍵盤彈出來時不要重排
+    lastW = iw;
+    const phone = window.parent === window && iw <= 560 && iw < ih * .8;
+    const app = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+    const top = phone && !app ? 40 : 0, bot = phone && !app ? 10 : 0;
+    const s = Math.min(iw / 390, ih / (844 - top - bot));
+    const W = phone ? iw / s : 390, H = phone ? ih / s + top + bot : 844;
+    root.classList.toggle('xb-phone', phone);
+    root.style.setProperty('--xb-w', W + 'px'); root.style.setProperty('--xb-h', H + 'px');
+    el.style.width = W + 'px'; el.style.height = H + 'px';
     el.style.transform = 'scale(' + s + ')';
-    el.style.left = (innerWidth - 390 * s) / 2 + 'px'; el.style.top = (innerHeight - 844 * s) / 2 + 'px';
+    el.style.left = (iw - W * s) / 2 + 'px'; el.style.top = (phone ? -top * s : (ih - 844 * s) / 2) + 'px';
   }
   addEventListener('resize', fit); addEventListener('DOMContentLoaded', fit);
 })();

@@ -26,9 +26,9 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 .mb{transition:transform .15s,border-color .2s,background .2s}.mb:active{transform:scale(.96)}
 </style>
 
-<link rel="stylesheet" href="xb.css?v=20261208d"><script src="xb-motion.js?v=20261208d"></script><script src="xb-store.js?v=20261208d"></script>
+<link rel="stylesheet" href="xb.css?v=20261208e"><script src="xb-motion.js?v=20261208e"></script><script src="xb-store.js?v=20261208e"></script>
 <script src="sound.js"></script>
-<script src="dc.js"></script>
+<script src="dc.js?v=20261208e"></script>
 </head><body>
 <template id="tpl">
 <div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F4F1EB; color: #1F1D1A; font-family: -apple-system, 'SF Pro Text', 'Noto Sans TC', sans-serif">
@@ -72,17 +72,17 @@ a{color:#4F6644}a:hover{color:#3B4D33}
 
 <div class="r2" id="banners" role="group" aria-roledescription="輪播" aria-label="精選消息" style="margin: 0 20px; overflow: hidden; border-radius: 22px; touch-action: pan-y">
 <div id="bntrack" style="{{ track }}">
-<a class="bn" href="Badge.html?b=3" style="flex: none; position: relative; width: 350px; height: 140px; border-radius: 22px; overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(90deg, rgba(24,36,20,.78) 0%, rgba(24,36,20,.55) 42%, rgba(24,36,20,0) 66%), url(img/bn1.webp) center/cover">
+<a class="bn" href="Badge.html?b=3" style="flex: none; position: relative; width: calc(var(--xb-w, 390px) - 40px); height: calc((var(--xb-w, 390px) - 40px) * .4); border-radius: 22px; overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(90deg, rgba(24,36,20,.78) 0%, rgba(24,36,20,.55) 42%, rgba(24,36,20,0) 66%), url(img/bn1.webp) center/cover">
 <span style="position: absolute; left: 18px; top: 18px; width: 190px"><span style="display: block; font-size: 14px; font-weight: 500; color: #DCEBCF">挑戰中</span><b style="display: block; margin-top: 2px; font-size: 22px; font-weight: 700">七日之雲</b><span style="display: block; margin-top: 4px; font-size: 15px; color: rgba(255,255,255,.92)">{{ left7 }}</span></span>
 <span style="position: absolute; left: 18px; bottom: 16px; display: flex; gap: 5px"><sc-for list="{{ bars7 }}" as="x" hint-placeholder-count="7"><i style="{{ x.s }}"></i></sc-for></span>
 </a>
-<a class="bn" href="Box.html" style="flex: none; position: relative; width: 350px; height: 140px; border-radius: 22px; overflow: hidden; color: #1F1D1A; text-decoration: none; background: linear-gradient(90deg, rgba(250,241,224,.72) 0%, rgba(250,241,224,.4) 36%, rgba(250,241,224,0) 52%), url(img/bn2.webp) center/cover">
+<a class="bn" href="Box.html" style="flex: none; position: relative; width: calc(var(--xb-w, 390px) - 40px); height: calc((var(--xb-w, 390px) - 40px) * .4); border-radius: 22px; overflow: hidden; color: #1F1D1A; text-decoration: none; background: linear-gradient(90deg, rgba(250,241,224,.72) 0%, rgba(250,241,224,.4) 36%, rgba(250,241,224,0) 52%), url(img/bn2.webp) center/cover">
 <span style="position: absolute; left: 18px; top: 18px; width: 190px"><span style="display: block; font-size: 14px; font-weight: 500; color: #6F5025">四款各一瓶</span><b style="display: block; margin-top: 2px; font-size: 22px; font-weight: 700">四瓶綜合盒</b><span style="display: block; margin-top: 4px; font-size: 15px; color: #4A443B">NT$880・價格暫定</span></span>
 </a>
-<a class="bn" href="Breathe.html" style="flex: none; position: relative; width: 350px; height: 140px; border-radius: 22px; overflow: hidden; color: #1B2B2F; text-decoration: none; background: linear-gradient(90deg, rgba(232,243,243,.72) 0%, rgba(232,243,243,.45) 42%, rgba(232,243,243,0) 62%), url(img/bn3.webp) center/cover">
+<a class="bn" href="Breathe.html" style="flex: none; position: relative; width: calc(var(--xb-w, 390px) - 40px); height: calc((var(--xb-w, 390px) - 40px) * .4); border-radius: 22px; overflow: hidden; color: #1B2B2F; text-decoration: none; background: linear-gradient(90deg, rgba(232,243,243,.72) 0%, rgba(232,243,243,.45) 42%, rgba(232,243,243,0) 62%), url(img/bn3.webp) center/cover">
 <span style="position: absolute; left: 18px; top: 18px; width: 190px"><span style="display: block; font-size: 14px; font-weight: 500; color: #24485A">出霧時玩</span><b style="display: block; margin-top: 2px; font-size: 22px; font-weight: 700">跟著雲朵呼吸</b><span style="display: block; margin-top: 4px; font-size: 15px; color: #34484D">慢慢吸、慢慢吐</span></span>
 </a>
-<a class="bn" aria-hidden="true" tabindex="-1" href="Badge.html?b=3" style="flex: none; position: relative; width: 350px; height: 140px; border-radius: 22px; overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(90deg, rgba(24,36,20,.78) 0%, rgba(24,36,20,.55) 42%, rgba(24,36,20,0) 66%), url(img/bn1.webp) center/cover">
+<a class="bn" aria-hidden="true" tabindex="-1" href="Badge.html?b=3" style="flex: none; position: relative; width: calc(var(--xb-w, 390px) - 40px); height: calc((var(--xb-w, 390px) - 40px) * .4); border-radius: 22px; overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(90deg, rgba(24,36,20,.78) 0%, rgba(24,36,20,.55) 42%, rgba(24,36,20,0) 66%), url(img/bn1.webp) center/cover">
 <span style="position: absolute; left: 18px; top: 18px; width: 190px"><span style="display: block; font-size: 14px; font-weight: 500; color: #DCEBCF">挑戰中</span><b style="display: block; margin-top: 2px; font-size: 22px; font-weight: 700">七日之雲</b><span style="display: block; margin-top: 4px; font-size: 15px; color: rgba(255,255,255,.92)">{{ left7 }}</span></span>
 <span style="position: absolute; left: 18px; bottom: 16px; display: flex; gap: 5px"><sc-for list="{{ bars7 }}" as="x" hint-placeholder-count="7"><i style="{{ x.s }}"></i></sc-for></span>
 </a>
@@ -205,7 +205,7 @@ class Component extends DCLogic {
       people: (kid ? ['me', 'kid'] : ['me']).map(id => { const o = S.person(id), on = o.id === P.id; return { name: o.id === 'me' ? o.name + '（帳號本人）' : o.name, ini: o.ini, sub: o.meta, bg: o.bg, fg: o.fg, isOn: on, on: on ? 'true' : 'false', rowBg: on ? 'rgba(79,102,68,.12)' : 'transparent', pick: () => { S.setProfile(o.id); this.setState({ sw: false, v: this.state.v + 1 }); } }; }),
             info: this.state.info, closeInfo: () => this.setState({ info: false }),
       specs: [['顏色', blk ? '黑色' : '綠色'], ['高度', '250／300／350 mm 三段'], ['充電', 'USB-C'], ['電量', '82%']].map(r => ({ k: r[0], v: r[1] })),
-      track: 'display:flex;gap:12px;width:max-content;transform:translateX(' + (-362 * this.state.bn) + 'px);transition:' + (this.state.an ? 'transform .6s cubic-bezier(.16,1,.3,1)' : 'none'),
+      track: 'display:flex;gap:12px;width:max-content;transform:translateX(calc((var(--xb-w, 390px) - 28px) * ' + -this.state.bn + '));transition:' + (this.state.an ? 'transform .6s cubic-bezier(.16,1,.3,1)' : 'none'),
       dots: [0, 1, 2].map(k => ({ s: 'display:block;height:6px;border-radius:3px;transition:width .35s cubic-bezier(.16,1,.3,1),background .3s;width:' + (this.state.bn % 3 === k ? 18 : 6) + 'px;background:' + (this.state.bn % 3 === k ? '#4F6644' : 'rgba(31,29,26,.18)') })),
       picks: [
         ['Single.html?i=0', '補充藥瓶', 'img/bottle1.webp', '#E3EBDC'],
