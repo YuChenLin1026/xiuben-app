@@ -93,8 +93,11 @@
   function fit() {
     const el = document.getElementById('screen'), root = document.documentElement, iw = innerWidth;
     let ih = innerHeight;
-    // iPhone 加到主畫面開啟時，innerHeight 有時少算狀態列那一段，底下會多一條黑邊：直立時改用整個螢幕高度
-    if ((navigator.standalone || matchMedia('(display-mode: standalone)').matches) && screen.height > ih && Math.abs(screen.width - iw) < 2) ih = screen.height;
+    const app0 = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+    // iPhone 加到主畫面開啟時，innerHeight 和網頁本身的高度（html 100%）都會少算狀態列那一段，底下多一條黑邊：
+    // 直立時改用整個螢幕高度，並把 html／body 也撐到這個高度（不然超出的部分會被裁掉）
+    if (app0 && iw < screen.height && Math.abs(screen.width - iw) < 2) ih = Math.max(ih, screen.height, window.visualViewport ? visualViewport.height : 0);
+    if (app0 && document.body) { root.style.height = document.body.style.height = ih + "px"; }
     const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
     if (typing && iw === lastW) return;   // 鍵盤彈出來時不要重排
     lastW = iw;
@@ -110,4 +113,9 @@
     el.style.left = (iw - W * s) / 2 + 'px'; el.style.top = (phone ? -top * s : (ih - 844 * s) / 2) + 'px';
   }
   addEventListener('resize', fit); addEventListener('DOMContentLoaded', fit);
+  // iPhone 主畫面 APP 剛打開時尺寸常常晚一點才正確、而且不會通知：開啟後和回到前景時多算幾次
+  const refit = () => { lastW = 0; fit(); };
+  addEventListener('load', refit); addEventListener('pageshow', refit); addEventListener('orientationchange', () => setTimeout(refit, 300));
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (!/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) refit(); });
+  setTimeout(refit, 400); setTimeout(refit, 1200);
 })();
