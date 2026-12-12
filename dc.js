@@ -91,7 +91,10 @@
   // 在瀏覽器裡再收掉上面 40px（假狀態列的位置）和下面 10px（假 Home 橫條）。
   let lastW = 0;
   function fit() {
-    const el = document.getElementById('screen'), root = document.documentElement, iw = innerWidth, ih = innerHeight;
+    const el = document.getElementById('screen'), root = document.documentElement, iw = innerWidth;
+    let ih = innerHeight;
+    // iPhone 加到主畫面開啟時，innerHeight 有時少算狀態列那一段，底下會多一條黑邊：直立時改用整個螢幕高度
+    if ((navigator.standalone || matchMedia('(display-mode: standalone)').matches) && screen.height > ih && Math.abs(screen.width - iw) < 2) ih = screen.height;
     const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
     if (typing && iw === lastW) return;   // 鍵盤彈出來時不要重排
     lastW = iw;
